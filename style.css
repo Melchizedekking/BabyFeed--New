@@ -214,8 +214,9 @@ section[id], h2[id], div[id] {
 .support-section h2, .services-section h2 {
     color: #2e5a40;
     font-size: 1.4rem;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
     margin-top: 30px;
+    text-align: center;
 }
 
 .grid-container { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
@@ -267,8 +268,8 @@ hr { border: 0; height: 1px; background: #eee; margin: 20px 0; }
 
 /* --- ABOUT ME SECTION --- */
 .about-me-section {
-    margin-top: 15px;
-    margin-bottom: 30px;
+    margin-top: 5px;
+    margin-bottom: 20px;
 }
 
 .about-title {
@@ -306,6 +307,12 @@ hr { border: 0; height: 1px; background: #eee; margin: 20px 0; }
     margin-top: 20px;
     padding-top: 16px;
     border-top: 1px solid #eaeaea;
+}
+
+/* Center the Explore services button */
+.explore-btn-wrapper {
+    text-align: center;
+    margin-bottom: 15px;
 }
 
 /* Discovery Banner */
@@ -475,13 +482,4 @@ hr { border: 0; height: 1px; background: #eee; margin: 20px 0; }
 .bottom-nav-item i { font-size: 20px; }
 .bottom-nav-item.active, .bottom-nav-item:hover {
     color: #2e5a40; font-weight: 600;
-}
-
-/* =========================================
-   LATEST LAYOUT ADJUSTMENTS
-   ========================================= */
-
-/* Single "Explore our services" button under "How can we support you?" / About me */
-.support-section .cta-btn {
-    margin-bottom: 15px;
     }
