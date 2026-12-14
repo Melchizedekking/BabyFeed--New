@@ -86,4 +86,14 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 
+    // Keep the open row the right height if the screen size changes
+    window.addEventListener('resize', () => {
+        accordionItems.forEach(item => {
+            if (item.classList.contains('open')) {
+                const body = item.querySelector('.accordion-body');
+                if (body) body.style.maxHeight = body.scrollHeight + 'px';
+            }
+        });
+    });
+
 });
