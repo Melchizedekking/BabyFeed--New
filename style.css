@@ -20,7 +20,7 @@ body {
 }
 
 /* Adds space so headers don't cover the titles when jumping to a section */
-section[id], h2[id] {
+section[id], h2[id], div[id] {
     scroll-margin-top: 80px;
 }
 
@@ -267,8 +267,8 @@ hr { border: 0; height: 1px; background: #eee; margin: 20px 0; }
 
 /* --- ABOUT ME SECTION --- */
 .about-me-section {
-    margin-top: 40px;
-    margin-bottom: 40px;
+    margin-top: 15px;
+    margin-bottom: 30px;
 }
 
 .about-title {
@@ -276,8 +276,9 @@ hr { border: 0; height: 1px; background: #eee; margin: 20px 0; }
     font-size: 1.6rem;
     font-weight: 700;
     margin-bottom: 15px;
-    margin-top: 30px;
+    margin-top: 0;
     line-height: 1.2;
+    text-align: center;
 }
 
 .about-me-card {
@@ -480,7 +481,7 @@ hr { border: 0; height: 1px; background: #eee; margin: 20px 0; }
    LATEST LAYOUT ADJUSTMENTS
    ========================================= */
 
-/* Single "Explore our services" button under "How can we support you?" */
+/* Single "Explore our services" button under "How can we support you?" / About me */
 .support-section .cta-btn {
     margin-bottom: 15px;
     }
