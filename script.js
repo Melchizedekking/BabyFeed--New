@@ -36,18 +36,16 @@ document.addEventListener("DOMContentLoaded", function() {
     if (closeMenu) closeMenu.addEventListener('click', closeSideMenu);
     if (menuOverlay) menuOverlay.addEventListener('click', closeSideMenu);
 
-    // Close menu when links are clicked (matters for same-page anchors like #about-me)
     const menuLinks = document.querySelectorAll('.side-menu-links a');
     menuLinks.forEach(link => {
         link.addEventListener('click', closeSideMenu);
     });
 
-    /* --- 3. BOTTOM NAV (highlight for same-page anchor links) --- */
+    /* --- 3. BOTTOM NAV --- */
     const bottomNavItems = document.querySelectorAll('.bottom-nav-item');
     bottomNavItems.forEach(item => {
         item.addEventListener('click', function() {
             const href = this.getAttribute('href') || '';
-            // Only switch the highlight for in-page anchors; real page links reload with their own active state
             if (href.startsWith('#')) {
                 bottomNavItems.forEach(nav => nav.classList.remove('active'));
                 this.classList.add('active');
@@ -71,7 +69,9 @@ document.addEventListener("DOMContentLoaded", function() {
         const header = item.querySelector('.accordion-header');
         const body = item.querySelector('.accordion-body');
         if (header) header.setAttribute('aria-expanded', 'true');
-        if (body) body.style.maxHeight = body.scrollHeight + 'px';
+        if (body) {
+            body.style.maxHeight = body.scrollHeight + 'px';
+        }
     }
 
     accordionItems.forEach(item => {
@@ -80,13 +80,11 @@ document.addEventListener("DOMContentLoaded", function() {
 
         header.addEventListener('click', () => {
             const isOpen = item.classList.contains('open');
-            // Only one open at a time
             accordionItems.forEach(closeItem);
             if (!isOpen) openItem(item);
         });
     });
 
-    // Keep the open row the right height if the screen size changes
     window.addEventListener('resize', () => {
         accordionItems.forEach(item => {
             if (item.classList.contains('open')) {
