@@ -140,7 +140,7 @@ section[id], h2[id], div[id] {
 }
 .menu-overlay.open { opacity: 1; visibility: visible; }
 
-/* --- DROPDOWN SUB-MENU STYLES --- */
+/* --- DROPDOWN SUB-MENU STYLES (kept in case you use them on other pages) --- */
 .dropdown-toggle {
     justify-content: flex-start;
     cursor: pointer;
@@ -208,6 +208,11 @@ section[id], h2[id], div[id] {
     align-items: center;
     gap: 10px;
     cursor: pointer;
+}
+
+/* Lets the CTA work as a link (<a>) as well as a <button> */
+a.cta-btn {
+    text-decoration: none;
 }
 
 /* --- Support Grid --- */
@@ -413,6 +418,106 @@ hr { border: 0; height: 1px; background: #eee; margin: 20px 0; }
 .footer-logo { font-family: serif; color: #555; font-size: 1.5rem; margin-bottom: 10px; }
 .site-footer p { color: #777; font-size: 0.9rem; margin-bottom: 10px; }
 .copyright { font-size: 0.8rem !important; }
+
+/* =========================================
+   SERVICES PAGE
+   ========================================= */
+
+/* Hero image */
+.services-hero {
+    margin-bottom: 10px;
+}
+.services-hero-image {
+    height: 220px;
+}
+
+/* Title */
+.services-menu {
+    margin-bottom: 30px;
+}
+.services-title {
+    color: #2e5a40;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 25px 0 15px 0;
+    text-align: center;
+}
+
+/* Accordion */
+.accordion {
+    background-color: #ffffff;
+    border: 1px solid #eaeaea;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    padding: 0 20px;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #eaeaea;
+}
+.accordion-item:last-child {
+    border-bottom: none;
+}
+
+.accordion-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #333;
+    text-align: left;
+    transition: color 0.2s ease;
+}
+.accordion-header:hover,
+.accordion-item.open .accordion-header {
+    color: #1e9b52;
+}
+
+.accordion-arrow {
+    font-size: 14px;
+    color: #1e9b52;
+    transition: transform 0.3s ease;
+}
+.accordion-item.open .accordion-arrow {
+    transform: rotate(180deg);
+}
+
+.accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+}
+.accordion-content {
+    padding: 0 0 22px 0;
+}
+.accordion-content p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.accordion-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #1e9b52;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+.accordion-link:hover {
+    color: #2e5a40;
+}
 
 /* =========================================
    FLOATING WHATSAPP, EMAIL & PHONE BUTTONS
