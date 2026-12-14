@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function() {
-    
+
     /* --- 1. FLOATING CONTACT BUTTONS --- */
     const toggleContactBtn = document.getElementById('toggle-btn');
     const contactOptions = document.getElementById('contact-options');
@@ -16,74 +16,73 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    /* --- 2. SIDE MENU & DROPDOWN --- */
+    /* --- 2. SIDE MENU --- */
     const hamburgerMenu = document.getElementById('hamburger-menu');
     const sideMenu = document.getElementById('side-menu');
     const closeMenu = document.getElementById('close-menu');
     const menuOverlay = document.getElementById('menu-overlay');
-    
-    const servicesToggle = document.getElementById('services-toggle');
-    const servicesDropdown = servicesToggle ? servicesToggle.parentElement : null; 
 
     function openSideMenu() {
-        if(sideMenu) sideMenu.classList.add('open');
-        if(menuOverlay) menuOverlay.classList.add('open');
+        if (sideMenu) sideMenu.classList.add('open');
+        if (menuOverlay) menuOverlay.classList.add('open');
     }
 
     function closeSideMenu() {
-        if(sideMenu) sideMenu.classList.remove('open');
-        if(menuOverlay) menuOverlay.classList.remove('open');
-        if(servicesDropdown) servicesDropdown.classList.remove('open'); 
+        if (sideMenu) sideMenu.classList.remove('open');
+        if (menuOverlay) menuOverlay.classList.remove('open');
     }
 
     if (hamburgerMenu) hamburgerMenu.addEventListener('click', openSideMenu);
     if (closeMenu) closeMenu.addEventListener('click', closeSideMenu);
     if (menuOverlay) menuOverlay.addEventListener('click', closeSideMenu);
 
-    if (servicesToggle) {
-        servicesToggle.addEventListener('click', function(e) {
-            e.preventDefault();
-            servicesDropdown.classList.toggle('open');
-        });
-    }
-
-    // Close menu when links are clicked
-    const menuLinks = document.querySelectorAll('.side-menu-links a:not(.dropdown-toggle)'); 
+    // Close menu when links are clicked (matters for same-page anchors like #about-me)
+    const menuLinks = document.querySelectorAll('.side-menu-links a');
     menuLinks.forEach(link => {
         link.addEventListener('click', closeSideMenu);
     });
 
-    /* --- 3. BOTTOM NAV --- */
+    /* --- 3. BOTTOM NAV (highlight for same-page anchor links) --- */
     const bottomNavItems = document.querySelectorAll('.bottom-nav-item');
-    const bottomServicesBtn = document.getElementById('bottom-services-btn');
-    
-    if (bottomServicesBtn) {
-        bottomServicesBtn.addEventListener('click', function() {
-            openSideMenu();
-            if(servicesDropdown) servicesDropdown.classList.add('open'); 
-            
-            bottomNavItems.forEach(nav => nav.classList.remove('active'));
-            this.classList.add('active');
-        });
-    }
-
     bottomNavItems.forEach(item => {
-        if(item.id !== 'bottom-services-btn') {
-            item.addEventListener('click', function() {
+        item.addEventListener('click', function() {
+            const href = this.getAttribute('href') || '';
+            // Only switch the highlight for in-page anchors; real page links reload with their own active state
+            if (href.startsWith('#')) {
                 bottomNavItems.forEach(nav => nav.classList.remove('active'));
                 this.classList.add('active');
-            });
-        }
+            }
+        });
     });
 
-    /* --- 4. EXPLORE SERVICES BUTTONS --- */
-    const exploreServiceBtns = document.querySelectorAll('.explore-services-btn');
-    exploreServiceBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-            openSideMenu();
-            if(servicesDropdown) servicesDropdown.classList.add('open');
-            bottomNavItems.forEach(nav => nav.classList.remove('active'));
-            if(bottomServicesBtn) bottomServicesBtn.classList.add('active');
+    /* --- 4. SERVICES ACCORDION --- */
+    const accordionItems = document.querySelectorAll('.accordion-item');
+
+    function closeItem(item) {
+        item.classList.remove('open');
+        const header = item.querySelector('.accordion-header');
+        const body = item.querySelector('.accordion-body');
+        if (header) header.setAttribute('aria-expanded', 'false');
+        if (body) body.style.maxHeight = null;
+    }
+
+    function openItem(item) {
+        item.classList.add('open');
+        const header = item.querySelector('.accordion-header');
+        const body = item.querySelector('.accordion-body');
+        if (header) header.setAttribute('aria-expanded', 'true');
+        if (body) body.style.maxHeight = body.scrollHeight + 'px';
+    }
+
+    accordionItems.forEach(item => {
+        const header = item.querySelector('.accordion-header');
+        if (!header) return;
+
+        header.addEventListener('click', () => {
+            const isOpen = item.classList.contains('open');
+            // Only one open at a time
+            accordionItems.forEach(closeItem);
+            if (!isOpen) openItem(item);
         });
     });
 
