@@ -4,31 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Services | BabyFeed</title>
+    <meta name="description" content="BabyFeed services and prices: feeding consultations, antenatal workshops, postnatal home visits and packages.">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body id="top">
 
-    <!-- TOP BAR -->
     <div class="top-bar">
-        <div class="top-bar-left">
-            <i class="fa-solid fa-phone" aria-hidden="true"></i>
-            <a href="tel:+447350576426">+44 7350 576426</a>
-        </div>
-        <div class="top-bar-right">
-            <i class="fa-regular fa-clock" aria-hidden="true"></i>
-            <span>24/7</span>
-        </div>
+        <div class="top-bar-left"><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+447350576426">+44 7350 576426</a></div>
+        <div class="top-bar-right"><i class="fa-regular fa-clock" aria-hidden="true"></i> <span>24/7</span></div>
     </div>
 
-    <!-- Navigation Bar -->
     <header class="navbar">
         <i class="fa-solid fa-bars menu-icon" id="hamburger-menu" role="button" tabindex="0" aria-label="Open menu"></i>
         <a href="index.html" class="logo logo-link">BabyFeed</a>
-        <i class="fa-solid fa-bag-shopping bag-icon" aria-hidden="true"></i>
     </header>
 
-    <!-- SLIDE-OUT MENU -->
     <div class="side-menu" id="side-menu">
         <div class="side-menu-header">
             <a href="index.html" class="logo logo-link">BabyFeed</a>
@@ -44,245 +35,168 @@
     </div>
     <div class="menu-overlay" id="menu-overlay"></div>
 
-    <!-- Main Container -->
     <div class="container">
 
-        <!-- HERO IMAGE -->
         <section class="hero-card services-hero">
-            <img src="services-hero.jpg" alt="BabyFeed services" class="hero-image services-hero-image" width="800" height="600" loading="eager">
+            <img src="services-hero.jpg" alt="BabyFeed services" class="hero-image services-hero-image" width="800" height="600">
         </section>
 
-        <!-- SERVICES ACCORDION -->
         <section class="services-menu">
-            <h1 class="services-title">Services</h1>
-
-            <div class="accordion">
-
-                <!-- 1. INDIVIDUAL SERVICES -->
-                <div class="accordion-item">
-                    <h2 class="accordion-heading">
-                        <button class="accordion-header" type="button" aria-expanded="false" aria-controls="acc-individual">
-                            <span>Individual Services</span>
-                            <i class="fa-solid fa-chevron-down accordion-arrow" aria-hidden="true"></i>
-                        </button>
-                    </h2>
-                    <div class="accordion-body" id="acc-individual">
-                        <div class="accordion-content individual-services">
-                            <div class="service-grid">
-
-                                <div class="service-card card-light-green">
-                                    <i class="fa-solid fa-phone card-icon icon-green" aria-hidden="true"></i>
-                                    <h3>15-Minute Discovery Call</h3>
-                                    <span class="price-tag free">Free</span>
-                                    <p>Introductory call, get to know you and family.</p>
-                                </div>
-
-                                <div class="service-card card-light-pink">
-                                    <i class="fa-solid fa-clipboard-list card-icon icon-pink" aria-hidden="true"></i>
-                                    <h3>45-Minute Personalised Consultation Call</h3>
-                                    <span class="price-tag">£50</span>
-                                    <p>Detailed Clinical Consultation and care plan.</p>
-                                </div>
-
-                                <div class="service-card card-light-yellow">
-                                    <i class="fa-solid fa-users card-icon icon-yellow" aria-hidden="true"></i>
-                                    <h3>Group Antenatal Feeding Workshop</h3>
-                                    <p style="font-weight: 600; margin-bottom: 0;">3 hours</p>
-                                    <span class="price-tag">£60</span>
-                                    <p style="font-weight: 600; margin-bottom: 15px;">per couple</p>
-                                    <p style="font-weight: 600; margin-bottom: 10px;">Teaching includes:</p>
-                                    <ul class="teaching-list">
-                                        <li>Antenatal colostrum harvesting</li>
-                                        <li>Feeding cues</li>
-                                        <li>Signs of good latch</li>
-                                        <li>Signs of good fed</li>
-                                        <li>Physiology of breast feeding</li>
-                                        <li>Practical feeding positions</li>
-                                        <li>Practical hand expression</li>
-                                        <li>Bottle feeding support</li>
-                                        <li>Take home information</li>
-                                    </ul>
-                                </div>
-
-                                <div class="service-card card-light-purple">
-                                    <i class="fa-solid fa-house-chimney card-icon icon-purple" aria-hidden="true"></i>
-                                    <h3>Private Antenatal Feeding Workshop</h3>
-                                    <p style="font-weight: 600;">3 hours<br>from the comfort of your home</p>
-                                    <span class="price-tag">£120</span>
-                                    <p style="font-weight: 600; margin-bottom: 10px;">Teaching includes:</p>
-                                    <ul class="teaching-list" style="margin-bottom: 15px;">
-                                        <li>Antenatal colostrum harvesting</li>
-                                        <li>Feeding cues</li>
-                                        <li>Signs of good latch</li>
-                                        <li>Signs of good fed</li>
-                                        <li>Physiology of breast feeding</li>
-                                        <li>Practical feeding positions</li>
-                                        <li>Practical hand expression</li>
-                                        <li>Bottle feeding support</li>
-                                        <li>Take home information</li>
-                                    </ul>
-                                    <p style="font-style: italic; font-size: 0.75rem;">The above topics or any other feeding topic that you want to know. ♡</p>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. POSTNATAL HOME VISITS SUPPORT -->
-                <div class="accordion-item">
-                    <h2 class="accordion-heading">
-                        <button class="accordion-header" type="button" aria-expanded="false" aria-controls="acc-postnatal">
-                            <span>Postnatal Home Visits Support</span>
-                            <i class="fa-solid fa-chevron-down accordion-arrow" aria-hidden="true"></i>
-                        </button>
-                    </h2>
-                    <div class="accordion-body" id="acc-postnatal">
-                        <div class="accordion-content">
-                            <p class="accordion-subtitle">♡ Supporting you and your baby, from bump to beyond ♡</p>
-
-                            <div class="home-visits-grid">
-                                <div class="service-card card-light-purple">
-                                    <i class="fa-solid fa-house-chimney-window card-icon icon-purple" aria-hidden="true"></i>
-                                    <h3>BabyFeed Postnatal Feeding Home Visit</h3>
-                                    <p style="font-weight: 600; margin-bottom: 0;">up to 90 minutes</p>
-                                    <span class="price-tag">£100</span>
-                                    <p>Clinical assessment and practical support in the comfort of your home.</p>
-                                    <ul class="teaching-list" style="margin-bottom: 15px; margin-top: 10px;">
-                                        <li>Feeding plan</li>
-                                        <li>Home visit</li>
-                                    </ul>
-                                    <p>This also includes personalised feeding plan.</p>
-                                    <p style="font-size: 0.75rem; margin-top: auto; text-align: left; width: 100%;">
-                                        <i class="fa-solid fa-location-dot" style="color: #8c6eb5; margin-right: 5px;" aria-hidden="true"></i>
-                                        In Braintree, Witham, Halstead.<br>
-                                        <em>Can cover neighbouring areas with additional cost.</em>
-                                    </p>
-                                </div>
-
-                                <div class="service-card card-light-green">
-                                    <i class="fa-solid fa-house-chimney-heart card-icon icon-green" aria-hidden="true"></i>
-                                    <h3>BabyFeed Gentle Start</h3>
-                                    <span class="price-tag">£125</span>
-                                    <p style="font-weight: 600; margin-bottom: 10px;">(up to 90 minutes)</p>
-                                    <p>This is a clinical assessment and practical support in the comfort of your home.</p>
-                                    <ul class="teaching-list" style="margin-bottom: 15px; margin-top: 10px;">
-                                        <li>Home visit</li>
-                                        <li>Feeding plan</li>
-                                        <li>Follow up call</li>
-                                    </ul>
-                                    <p style="font-weight: 600; margin-top: auto;">With care plan and follow up call within 7 days.</p>
-                                </div>
-
-                                <div class="service-card card-light-pink">
-                                    <i class="fa-solid fa-users card-icon icon-pink" aria-hidden="true"></i>
-                                    <h3>BabyFeed Continued Care</h3>
-                                    <span class="price-tag">£220</span>
-                                    <p style="font-weight: 600; margin-bottom: 10px;">This includes:</p>
-                                    <ul class="teaching-list">
-                                        <li>X2 postnatal home visits for lactation support.</li>
-                                        <li>Clinical assessment and practical support in the comfort of your home.</li>
-                                        <li>Personalised Feeding plan</li>
-                                        <li>Follow up call</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. BABYFEED PACKAGES -->
-                <div class="accordion-item">
-                    <h2 class="accordion-heading">
-                        <button class="accordion-header" type="button" aria-expanded="false" aria-controls="acc-packages">
-                            <span>BabyFeed Packages</span>
-                            <i class="fa-solid fa-chevron-down accordion-arrow" aria-hidden="true"></i>
-                        </button>
-                    </h2>
-                    <div class="accordion-body" id="acc-packages">
-                        <div class="accordion-content">
-                            <div class="package-grid">
-
-                                <div class="service-card card-light-green">
-                                    <i class="fa-solid fa-house-chimney-heart card-icon icon-green" aria-hidden="true"></i>
-                                    <h3>BabyFeed Gentle Start</h3>
-                                    <span class="price-tag">£125</span>
-                                    <p style="font-weight: 600; margin-bottom: 10px;">(up to 90 minutes)</p>
-                                    <ul class="teaching-list">
-                                        <li>Postnatal lactation home visit support in the comfort of your home.</li>
-                                        <li>Practical support and guidance</li>
-                                        <li>Follow up call</li>
-                                    </ul>
-                                </div>
-
-                                <div class="service-card card-light-pink">
-                                    <i class="fa-solid fa-users card-icon icon-pink" aria-hidden="true"></i>
-                                    <h3>BabyFeed Continued Care</h3>
-                                    <span class="price-tag">£220</span>
-                                    <p style="font-weight: 600; margin-bottom: 10px;">X2 postnatal home visit lactation support at the comfort of your own home.</p>
-                                    <ul class="teaching-list">
-                                        <li>Practical support and advice.</li>
-                                        <li>Feeding Plan</li>
-                                        <li>With follow up call</li>
-                                    </ul>
-                                </div>
-
-                                <div class="service-card card-light-green">
-                                    <h3 style="font-size: 1.3rem; margin-bottom: 5px;">The Wise<br>Prepare and Beyond</h3>
-                                    <p style="font-size: 0.75rem; margin-bottom: 10px;">This is for parents to be that want knowledge as well as wanting practical support when it is most needed.</p>
-                                    <p style="font-weight: 600; margin-bottom: 10px;">This package includes:</p>
-                                    <ul class="teaching-list">
-                                        <li>Antenatal workshop</li>
-                                        <li>Postnatal Home Visit and feeding plan</li>
-                                        <li>Virtual Follow up</li>
-                                        <li>Weaning workshop</li>
-                                    </ul>
-                                    <div style="margin-top: auto; padding-top: 15px; width: 100%;">
-                                        <p style="font-weight: 600; margin-bottom: 5px;">All these for only</p>
-                                        <span class="price-tag price-tag--green">£300</span>
-                                    </div>
-                                </div>
-
-                                <div class="service-card card-light-yellow">
-                                    <h3 style="font-size: 1.3rem; margin-bottom: 5px;">The Wise<br>Welcome and All Round</h3>
-                                    <p style="font-size: 0.75rem; margin-bottom: 10px;">This is for parents that do not want to be stranded.</p>
-                                    <p style="font-weight: 600; margin-bottom: 10px;">Package includes:</p>
-                                    <ul class="teaching-list">
-                                        <li>Antenatal workshop</li>
-                                        <li>Postnatal visit</li>
-                                        <li>Virtual Follow up</li>
-                                        <li>Postnatal parent education support</li>
-                                        <li>Going back to work support</li>
-                                        <li>Weaning workshop</li>
-                                    </ul>
-                                    <div style="margin-top: auto; padding-top: 15px; width: 100%;">
-                                        <p style="font-weight: 600; margin-bottom: 5px;">All these for only</p>
-                                        <span class="price-tag price-tag--yellow">£500</span>
-                                    </div>
-                                </div>
-
-                            </div>
-                            <p class="bottom-banner-text">Support today ♡ Stronger tomorrow</p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+<h1 class="services-title">Services</h1>
+<div class="accordion">
+<div class="accordion-item">
+<h2 class="accordion-heading">
+<button class="accordion-header" type="button" aria-expanded="false" aria-controls="acc-individual"><span>Individual Services</span> <i class="fa-solid fa-chevron-down accordion-arrow" aria-hidden="true"></i></button>
+</h2>
+<div class="accordion-body" id="acc-individual">
+<div class="accordion-content individual-services">
+<div class="service-grid">
+<div class="service-card card-light-green">
+<i class="fa-solid fa-phone card-icon icon-green" aria-hidden="true"></i>
+<h3>15-Minute Discovery Call</h3>
+<span class="price-tag free">Free</span><p>Introductory call to get to know you and your family.</p>
+</div>
+<div class="service-card card-light-pink">
+<i class="fa-solid fa-clipboard-list card-icon icon-pink" aria-hidden="true"></i>
+<h3>45-Minute Personalised Consultation Call</h3>
+<span class="price-tag">£50</span><p>Detailed clinical consultation and care plan.</p>
+</div>
+<div class="service-card card-light-yellow">
+<i class="fa-solid fa-users card-icon icon-yellow" aria-hidden="true"></i>
+<h3>Group Antenatal Feeding Workshop</h3>
+<p style="font-weight: 600;">3 hours</p><span class="price-tag">£60</span><p style="font-weight: 600;">per couple</p><p style="font-weight: 600; margin-bottom: 10px;">Teaching includes:</p><ul class="teaching-list">
+    <li>Antenatal colostrum harvesting</li>
+    <li>Feeding cues</li>
+    <li>Signs of good latch</li>
+    <li>Signs of good feeding</li>
+    <li>Physiology of breastfeeding</li>
+    <li>Practical feeding positions</li>
+    <li>Practical hand expression</li>
+    <li>Bottle feeding support</li>
+    <li>Take home information</li>
+</ul>
+</div>
+<div class="service-card card-light-purple">
+<i class="fa-solid fa-house-chimney card-icon icon-purple" aria-hidden="true"></i>
+<h3>Private Antenatal Feeding Workshop</h3>
+<p style="font-weight: 600;">3 hours<br>from the comfort of your home</p><span class="price-tag">£120</span><p style="font-weight: 600; margin-bottom: 10px;">Teaching includes:</p><ul class="teaching-list">
+    <li>Antenatal colostrum harvesting</li>
+    <li>Feeding cues</li>
+    <li>Signs of good latch</li>
+    <li>Signs of good feeding</li>
+    <li>Physiology of breastfeeding</li>
+    <li>Practical feeding positions</li>
+    <li>Practical hand expression</li>
+    <li>Bottle feeding support</li>
+    <li>Take home information</li>
+</ul><p style="font-style: italic;">The above topics or any other feeding topic that you want to know. ♡</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="accordion-item">
+<h2 class="accordion-heading">
+<button class="accordion-header" type="button" aria-expanded="false" aria-controls="acc-postnatal"><span>Postnatal Home Visits Support</span> <i class="fa-solid fa-chevron-down accordion-arrow" aria-hidden="true"></i></button>
+</h2>
+<div class="accordion-body" id="acc-postnatal">
+<div class="accordion-content">
+<p class="accordion-subtitle">♡ Supporting you and your baby, from bump to beyond ♡</p><div class="home-visits-grid">
+<div class="service-card card-light-purple">
+<i class="fa-solid fa-house-chimney-window card-icon icon-purple" aria-hidden="true"></i>
+<h3>BabyFeed Postnatal Feeding Home Visit</h3>
+<p style="font-weight: 600;">up to 90 minutes</p><span class="price-tag">£100</span><p>Clinical assessment and practical support in the comfort of your home.</p><ul class="teaching-list">
+    <li>Feeding plan</li>
+    <li>Home visit</li>
+</ul><p>This also includes a personalised feeding plan.</p><p style="margin-top: auto;"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> In Braintree, Witham, Halstead.<br><em>Can cover neighbouring areas with additional cost.</em></p>
+</div>
+<div class="service-card card-light-green">
+<i class="fa-solid fa-house-chimney-medical card-icon icon-green" aria-hidden="true"></i>
+<h3>BabyFeed Gentle Start</h3>
+<span class="price-tag">£125</span><p style="font-weight: 600; margin-bottom: 10px;">(up to 90 minutes)</p><p>This is a clinical assessment and practical support in the comfort of your home.</p><ul class="teaching-list">
+    <li>Home visit</li>
+    <li>Feeding plan</li>
+    <li>Follow up call</li>
+</ul><p style="font-weight: 600;">With care plan and follow up call within 7 days.</p>
+</div>
+<div class="service-card card-light-pink">
+<i class="fa-solid fa-users card-icon icon-pink" aria-hidden="true"></i>
+<h3>BabyFeed Continued Care</h3>
+<span class="price-tag">£220</span><p style="font-weight: 600; margin-bottom: 10px;">This includes:</p><ul class="teaching-list">
+    <li>2 postnatal home visits for lactation support</li>
+    <li>Clinical assessment and practical support in the comfort of your home</li>
+    <li>Personalised feeding plan</li>
+    <li>Follow up call</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="accordion-item">
+<h2 class="accordion-heading">
+<button class="accordion-header" type="button" aria-expanded="false" aria-controls="acc-packages"><span>BabyFeed Packages</span> <i class="fa-solid fa-chevron-down accordion-arrow" aria-hidden="true"></i></button>
+</h2>
+<div class="accordion-body" id="acc-packages">
+<div class="accordion-content">
+<div class="package-grid">
+<div class="service-card card-light-green">
+<i class="fa-solid fa-house-chimney-medical card-icon icon-green" aria-hidden="true"></i>
+<h3>BabyFeed Gentle Start</h3>
+<span class="price-tag">£125</span><p style="font-weight: 600; margin-bottom: 10px;">(up to 90 minutes)</p><ul class="teaching-list">
+    <li>Postnatal lactation home visit support in the comfort of your home</li>
+    <li>Practical support and guidance</li>
+    <li>Follow up call</li>
+</ul>
+</div>
+<div class="service-card card-light-pink">
+<i class="fa-solid fa-users card-icon icon-pink" aria-hidden="true"></i>
+<h3>BabyFeed Continued Care</h3>
+<span class="price-tag">£220</span><p style="font-weight: 600; margin-bottom: 10px;">2 postnatal home visits for lactation support in the comfort of your own home.</p><ul class="teaching-list">
+    <li>Practical support and advice</li>
+    <li>Feeding plan</li>
+    <li>With follow up call</li>
+</ul>
+</div>
+<div class="service-card card-light-green">
+<h3>The Wise<br>Prepare and Beyond</h3>
+<p>This is for parents-to-be that want knowledge as well as wanting practical support when it is most needed.</p><p style="font-weight: 600; margin-bottom: 10px;">This package includes:</p><ul class="teaching-list">
+    <li>Antenatal workshop</li>
+    <li>Postnatal home visit and feeding plan</li>
+    <li>Virtual follow up</li>
+    <li>Weaning workshop</li>
+</ul><div style="margin-top: auto; padding-top: 15px; width: 100%;">
+<p style="font-weight: 600;">All these for only</p><span class="price-tag price-tag--green">£300</span>
+</div>
+</div>
+<div class="service-card card-light-yellow">
+<h3>The Wise<br>Welcome and All Round</h3>
+<p>This is for parents that do not want to be stranded.</p><p style="font-weight: 600; margin-bottom: 10px;">Package includes:</p><ul class="teaching-list">
+    <li>Antenatal workshop</li>
+    <li>Postnatal visit</li>
+    <li>Virtual follow up</li>
+    <li>Postnatal parent education support</li>
+    <li>Going back to work support</li>
+    <li>Weaning workshop</li>
+</ul><div style="margin-top: auto; padding-top: 15px; width: 100%;">
+<p style="font-weight: 600;">All these for only</p><span class="price-tag price-tag--yellow">£500</span>
+</div>
+</div>
+</div><p class="bottom-banner-text">Support today ♡ Stronger tomorrow</p>
+</div>
+</div>
+</div>
+</div>
         </section>
 
-        <!-- Enquiry Box -->
         <section class="enquiry-box">
             <h3>Not sure which service is right for you?</h3>
-            <a href="https://wa.me/447350576426" target="_blank" rel="noopener noreferrer" class="enquiry-btn">
-                Make an enquiry <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
-            </a>
+            <a href="https://wa.me/447350576426" target="_blank" rel="noopener noreferrer" class="enquiry-btn">Make an enquiry <i class="fa-regular fa-comment-dots" aria-hidden="true"></i></a>
         </section>
 
-        <!-- Footer -->
         <footer class="site-footer">
             <a class="footer-contact" href="tel:+447350576426">07350 576426</a>
             <a class="footer-contact" href="mailto:admin.Babyfeed@gmail.com">Admin.Babyfeed@gmail.com</a>
-
             <div class="footer-certs">
                 <div class="cert-rcm">
                     <img src="rcm-logo.png" alt="Royal College of Midwives logo">
@@ -293,52 +207,27 @@
                     <p>Registration<br>number: 14055</p>
                 </div>
             </div>
-
             <p class="footer-copy">©<span id="year">2026</span> BabyFeed</p>
         </footer>
+    </div>
 
-    </div> <!-- End of Container -->
-
-    <!-- FLOATING ACTION BUTTONS -->
     <div class="floating-contact-wrapper">
-        <button class="toggle-contact-btn" id="toggle-btn" aria-label="Toggle contact options" aria-expanded="false">
+        <button class="toggle-contact-btn" id="toggle-btn" type="button" aria-label="Show or hide contact options">
             <i class="fa-solid fa-chevron-down" id="toggle-icon" aria-hidden="true"></i>
         </button>
         <div class="contact-options" id="contact-options">
-            <a href="mailto:admin.Babyfeed@gmail.com" class="float-btn email-btn" title="Email Us">
-                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            </a>
-            <a href="tel:+447350576426" class="float-btn phone-btn" title="Call Us">
-                <i class="fa-solid fa-phone" aria-hidden="true"></i>
-            </a>
-            <a href="https://wa.me/447350576426" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" title="Chat on WhatsApp">
-                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            </a>
+            <a href="mailto:admin.Babyfeed@gmail.com" class="float-btn email-btn" title="Email Us"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+            <a href="tel:+447350576426" class="float-btn phone-btn" title="Call Us"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+            <a href="https://wa.me/447350576426" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
         </div>
     </div>
 
-    <!-- BOTTOM NAVIGATION BAR -->
-     <nav class="bottom-nav">
-        <a href="index.html" class="bottom-nav-item nav-link">
-            <i class="fa-solid fa-house" aria-hidden="true"></i>
-            <span>Home</span>
-        </a>
-        <a href="services.html" class="bottom-nav-item nav-link active">
-            <i class="fa-regular fa-heart" aria-hidden="true"></i>
-            <span>Services</span>
-        </a>
-        <a href="index.html#bookings-section" class="bottom-nav-item nav-link">
-            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-            <span>Bookings</span>
-        </a>
-        <a href="index.html#find-us-section" class="bottom-nav-item nav-link">
-            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-            <span>Find us</span>
-        </a>
-        <a href="index.html#about-me" class="bottom-nav-item nav-link">
-            <i class="fa-regular fa-user" aria-hidden="true"></i>
-            <span>About</span>
-        </a>
+    <nav class="bottom-nav">
+        <a href="index.html" class="bottom-nav-item nav-link"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+        <a href="services.html" class="bottom-nav-item nav-link active"><i class="fa-regular fa-heart" aria-hidden="true"></i><span>Services</span></a>
+        <a href="index.html#bookings-section" class="bottom-nav-item nav-link"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>Bookings</span></a>
+        <a href="index.html#find-us-section" class="bottom-nav-item nav-link"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Find us</span></a>
+        <a href="index.html#about-me" class="bottom-nav-item nav-link"><i class="fa-regular fa-user" aria-hidden="true"></i><span>About</span></a>
     </nav>
 
     <script src="script.js"></script>
