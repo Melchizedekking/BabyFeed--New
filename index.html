@@ -4,61 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BabyFeed</title>
+    <meta name="description" content="Antenatal and postnatal baby feeding support and home visits across Essex from an experienced midwife and breastfeeding counsellor.">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        .logo-link {
-            text-decoration: none;
-            color: inherit;
-        }
-        /* ADDED THIS TO FIX THE GAP */
-        .discovery-banner {
-            margin-top: 30px;
-        }
-    </style>
 </head>
 <body id="top">
 
-    <!-- TOP BAR -->
     <div class="top-bar">
-        <div class="top-bar-left">
-            <i class="fa-solid fa-phone"></i>
-            <a href="tel:+447350576426">+44 7350 576426</a>
-        </div>
-        <div class="top-bar-right">
-            <i class="fa-regular fa-clock"></i>
-            <span>24/7</span>
-        </div>
+        <div class="top-bar-left"><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+447350576426">+44 7350 576426</a></div>
+        <div class="top-bar-right"><i class="fa-regular fa-clock" aria-hidden="true"></i> <span>24/7</span></div>
     </div>
 
-    <!-- Navigation Bar -->
     <header class="navbar">
-        <i class="fa-solid fa-bars menu-icon" id="hamburger-menu"></i>
+        <i class="fa-solid fa-bars menu-icon" id="hamburger-menu" role="button" tabindex="0" aria-label="Open menu"></i>
         <a href="index.html" class="logo logo-link">BabyFeed</a>
-        <i class="fa-solid fa-bag-shopping bag-icon"></i>
     </header>
 
-    <!-- SLIDE-OUT MENU -->
     <div class="side-menu" id="side-menu">
         <div class="side-menu-header">
             <a href="index.html" class="logo logo-link">BabyFeed</a>
-            <i class="fa-solid fa-xmark close-menu" id="close-menu"></i>
+            <i class="fa-solid fa-xmark close-menu" id="close-menu" role="button" tabindex="0" aria-label="Close menu"></i>
         </div>
         <ul class="side-menu-links">
-            <li><a href="index.html" class="menu-link"><i class="fa-solid fa-house"></i> Home</a></li>
-            <li><a href="services.html" class="menu-link"><i class="fa-regular fa-heart"></i> Services</a></li>
-            <li><a href="index.html#bookings-section" class="menu-link"><i class="fa-regular fa-calendar"></i> Bookings</a></li>
-            <li><a href="index.html#find-us-section" class="menu-link"><i class="fa-solid fa-location-dot"></i> Find us</a></li>
-            <li><a href="index.html#about-me" class="menu-link"><i class="fa-regular fa-user"></i> About</a></li>
+            <li><a href="index.html" class="menu-link"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+            <li><a href="services.html" class="menu-link"><i class="fa-regular fa-heart" aria-hidden="true"></i> Services</a></li>
+            <li><a href="index.html#bookings-section" class="menu-link"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Bookings</a></li>
+            <li><a href="index.html#find-us-section" class="menu-link"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Find us</a></li>
+            <li><a href="index.html#about-me" class="menu-link"><i class="fa-regular fa-user" aria-hidden="true"></i> About</a></li>
         </ul>
     </div>
     <div class="menu-overlay" id="menu-overlay"></div>
 
-    <!-- Main Container -->
     <div class="container">
-       
-        <!-- HERO CARD -->
+
         <section class="hero-card" id="about-section">
             <img src="hero-image.jpg" alt="Baby feeding" class="hero-image">
             <div class="hero-content">
@@ -67,180 +45,101 @@
             </div>
         </section>
 
-        <!-- How can we support you Grid -->
         <section class="support-section">
             <h2>How can we support you?</h2>
-
-            <!-- About Me Section (Immediately under "How can we support you?") -->
             <div class="about-me-section" id="about-me">
                 <h2 class="about-title">About me</h2>
                 <div class="about-me-card">
-                    <p>
-                        As an experienced midwife and breastfeeding counsellor, my vision is to bridge the gap between hospital maternity care and the support families need during pregnancy and at home after having baby.
-                    </p>
-                    <p>
-                        Through my experience working in maternity services, I have seen first-hand how overwhelming the transition from hospital to home can be, particularly when it comes to understanding a baby’s needs and establishing a feeding journey.
-                    </p>
-                    <p>
-                        At BabyFeed, my aim is to prepare parents and provide them with support when needed.
-                    </p>
-                    <p>
-                        I want every parent to feel informed, confident and reassured, knowing that professional, compassionate support is available when they need it.
-                    </p>
-                    <p class="about-highlight">
-                        You don’t have to figure it all out alone.<br>
-                        BabyFeed is here to support you, every step of the way.
-                    </p>
+                    <p>As an experienced midwife and breastfeeding counsellor, my vision is to bridge the gap between hospital maternity care and the support families need during pregnancy and at home after having baby.</p>
+                    <p>Through my experience working in maternity services, I have seen first-hand how overwhelming the transition from hospital to home can be, particularly when it comes to understanding a baby’s needs and establishing a feeding journey.</p>
+                    <p>At BabyFeed, my aim is to prepare parents and provide them with support when needed.</p>
+                    <p>I want every parent to feel informed, confident and reassured, knowing that professional, compassionate support is available when they need it.</p>
+                    <p class="about-highlight">You don’t have to figure it all out alone.<br>BabyFeed is here to support you, every step of the way.</p>
                 </div>
             </div>
-
             <div class="explore-btn-wrapper">
-                <a href="services.html" class="cta-btn explore-services-btn">Explore our services <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="services.html" class="cta-btn explore-services-btn">Explore our services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
-
             <div class="grid-container">
                 <div class="card card-pink">
-                    <i class="fa-solid fa-heart-pulse icon-pink"></i>
+                    <i class="fa-solid fa-heart-pulse icon-pink" aria-hidden="true"></i>
                     <h3>Antenatal support</h3>
                     <p>Prepare for your baby's arrival and feeding journey.</p>
                 </div>
                 <div class="card card-yellow">
-                    <i class="fa-solid fa-baby icon-yellow"></i>
+                    <i class="fa-solid fa-baby icon-yellow" aria-hidden="true"></i>
                     <h3>Postnatal support</h3>
                     <p>Practical feeding guidance in the comfort of your home.</p>
                 </div>
                 <div class="card card-purple">
-                    <i class="fa-solid fa-graduation-cap icon-purple"></i>
+                    <i class="fa-solid fa-graduation-cap icon-purple" aria-hidden="true"></i>
                     <h3>Feeding education</h3>
                     <p>Learn about breastfeeding, expressing and bottle feeding.</p>
                 </div>
                 <div class="card card-green">
-                    <i class="fa-regular fa-calendar-check icon-green"></i>
+                    <i class="fa-regular fa-calendar-check icon-green" aria-hidden="true"></i>
                     <h3>Book support</h3>
                     <p>Get in touch to arrange personalised support.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Discovery Banner (BOOKINGS SECTION) -->
         <section class="discovery-banner" id="bookings-section">
             <h2>Let's get to know each other!</h2>
             <h3>Your first 15 minutes are on me.</h3>
-            <p>Book a complimentary discovery call to discuss your feeding goals and how Babyfeed can support you.</p>
+            <p>Book a complimentary discovery call to discuss your feeding goals and how BabyFeed can support you.</p>
             <a href="tel:+447350576426" class="banner-btn">Book a free discovery call</a>
         </section>
 
-        <!-- Location Section -->
         <section class="location-section">
             <h2 id="find-us-section">Where we support families</h2>
             <p>Home visits across:</p>
-            
             <div class="map-wrapper">
-                <iframe 
-                    src="https://maps.google.com/maps?q=Essex,%20UK&t=&z=10&ie=UTF8&iwloc=&output=embed" 
-                    width="100%" 
-                    height="300" 
-                    style="border:0;" 
-                    allowfullscreen="" 
-                    loading="lazy" 
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-                
-                <a href="https://goo.gl/maps/Essex" target="_blank" class="directions-btn">
-                    <i class="fa-solid fa-location-dot"></i> GET DIRECTIONS
-                    <i class="fa-solid fa-chevron-down"></i>
-                </a>
+                <iframe src="https://maps.google.com/maps?q=Essex,%20UK&t=&z=10&ie=UTF8&iwloc=&output=embed" title="Map of Essex" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=Essex,+UK" target="_blank" rel="noopener noreferrer" class="directions-btn"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> GET DIRECTIONS</a>
             </div>
-            
             <p class="small-text">Contact us to confirm availability in your area.</p>
         </section>
 
-        <!-- Enquiry Box -->
         <section class="enquiry-box">
             <h3>Have a question? We're happy to help.</h3>
-            <a href="https://wa.me/447350576426" target="_blank" class="enquiry-btn">
-                Make an enquiry <i class="fa-regular fa-comment-dots"></i>
-            </a>
+            <a href="https://wa.me/447350576426" target="_blank" rel="noopener noreferrer" class="enquiry-btn">Make an enquiry <i class="fa-regular fa-comment-dots" aria-hidden="true"></i></a>
         </section>
 
-        <!-- Footer -->
-<footer class="site-footer">
-    <a class="footer-contact" href="tel:+447350576426">07350 576426</a>
-    <a class="footer-contact" href="mailto:admin.Babyfeed@gmail.com">Admin.Babyfeed@gmail.com</a>
-
-    <div class="footer-certs">
-        <div class="cert-rcm">
-            <img src="rcm-logo.png" alt="">
-            <span>Royal College<br>of Midwives</span>
-        </div>
-        <div class="cert-fedant">
-            <img src="fedant-logo.png" alt="Federation of Antenatal and Postnatal Educators (FEDANT)">
-            <p>Registration<br>number: 14055</p>
-        </div>
+        <footer class="site-footer">
+            <a class="footer-contact" href="tel:+447350576426">07350 576426</a>
+            <a class="footer-contact" href="mailto:admin.Babyfeed@gmail.com">Admin.Babyfeed@gmail.com</a>
+            <div class="footer-certs">
+                <div class="cert-rcm">
+                    <img src="rcm-logo.png" alt="Royal College of Midwives logo">
+                    <span>Royal College<br>of Midwives</span>
+                </div>
+                <div class="cert-fedant">
+                    <img src="fedant-logo.png" alt="Federation of Antenatal and Postnatal Educators (FEDANT)">
+                    <p>Registration<br>number: 14055</p>
+                </div>
+            </div>
+            <p class="footer-copy">©<span id="year">2026</span> BabyFeed</p>
+        </footer>
     </div>
 
-    <p class="footer-copy">©<span id="year">2026</span> BabyFeed</p>
-</footer>
-
-<style>
-    .site-footer { background: #e2e8c0; border-radius: 16px; padding: 28px 12px 20px; text-align: center; }
-    .site-footer .footer-contact { display: block; color: #5c7326; font-size: clamp(1rem, 5.2vw, 1.35rem); margin-bottom: 12px; text-decoration: underline; overflow-wrap: anywhere; }
-    .footer-certs { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; margin: 24px 0 20px; }
-    .cert-rcm, .cert-fedant { display: flex; flex-direction: column; align-items: center; }
-    .footer-certs img { width: 100%; max-width: 130px; height: 95px; object-fit: contain; display: block; }
-    .site-footer .cert-rcm span, .site-footer .cert-fedant p { color: #555; font-size: 0.85rem; line-height: 1.35; margin: 10px 0 0; }
-    .site-footer .footer-copy { color: #5c7326; font-size: 0.95rem; margin: 0; }
-</style>
-
-<script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-
-    </div> <!-- End of Container -->
-
-    <!-- FLOATING ACTION BUTTONS -->
     <div class="floating-contact-wrapper">
-        <button class="toggle-contact-btn" id="toggle-btn">
-            <i class="fa-solid fa-chevron-down" id="toggle-icon"></i>
+        <button class="toggle-contact-btn" id="toggle-btn" type="button" aria-label="Show or hide contact options">
+            <i class="fa-solid fa-chevron-down" id="toggle-icon" aria-hidden="true"></i>
         </button>
-        
         <div class="contact-options" id="contact-options">
-            <a href="mailto:admin.Babyfeed@gmail.com" class="float-btn email-btn" title="Email Us">
-                <i class="fa-solid fa-envelope"></i>
-            </a>
-            <a href="tel:+447350576426" class="float-btn phone-btn" title="Call Us">
-                <i class="fa-solid fa-phone"></i>
-            </a>
-            <a href="https://wa.me/447350576426" target="_blank" class="float-btn whatsapp-btn" title="Chat on WhatsApp">
-                <i class="fa-brands fa-whatsapp"></i>
-            </a>
+            <a href="mailto:admin.Babyfeed@gmail.com" class="float-btn email-btn" title="Email Us"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+            <a href="tel:+447350576426" class="float-btn phone-btn" title="Call Us"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+            <a href="https://wa.me/447350576426" target="_blank" rel="noopener noreferrer" class="float-btn whatsapp-btn" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
         </div>
     </div>
 
-    <!-- BOTTOM NAVIGATION BAR -->
     <nav class="bottom-nav">
-        <a href="index.html" class="bottom-nav-item nav-link active">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-        </a>
-        
-        <a href="services.html" class="bottom-nav-item nav-link">
-            <i class="fa-regular fa-heart"></i>
-            <span>Services</span>
-        </a>
-
-        <a href="#bookings-section" class="bottom-nav-item nav-link">
-            <i class="fa-regular fa-calendar"></i>
-            <span>Bookings</span>
-        </a>
-        <a href="#find-us-section" class="bottom-nav-item nav-link">
-            <i class="fa-solid fa-location-dot"></i>
-            <span>Find us</span>
-        </a>
-        <a href="#about-me" class="bottom-nav-item nav-link">
-            <i class="fa-regular fa-user"></i>
-            <span>About</span>
-        </a>
+        <a href="index.html" class="bottom-nav-item nav-link active"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+        <a href="services.html" class="bottom-nav-item nav-link"><i class="fa-regular fa-heart" aria-hidden="true"></i><span>Services</span></a>
+        <a href="#bookings-section" class="bottom-nav-item nav-link"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span>Bookings</span></a>
+        <a href="#find-us-section" class="bottom-nav-item nav-link"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Find us</span></a>
+        <a href="#about-me" class="bottom-nav-item nav-link"><i class="fa-regular fa-user" aria-hidden="true"></i><span>About</span></a>
     </nav>
 
     <script src="script.js"></script>
