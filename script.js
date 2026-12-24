@@ -1,158 +1,140 @@
 'use strict';
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener('DOMContentLoaded', () => {
 
-    /* --- 1. FLOATING CONTACT BUTTONS --- */
-    const toggleContactBtn = document.getElementById('toggle-btn');
-    const contactOptions = document.getElementById('contact-options');
-    const toggleIcon = document.getElementById('toggle-icon');
+    /* 1. Floating contact buttons */
+    const toggleBtn = document.getElementById('toggle-btn');
+    const options = document.getElementById('contact-options');
+    const icon = document.getElementById('toggle-icon');
 
-    if (toggleContactBtn && contactOptions && toggleIcon) {
-        toggleContactBtn.addEventListener('click', () => {
-            const isHidden = contactOptions.classList.toggle('hidden');
-            toggleIcon.classList.remove('fa-chevron-up', 'fa-chevron-down');
-            toggleIcon.classList.add(isHidden ? 'fa-chevron-down' : 'fa-chevron-up');
-            toggleContactBtn.setAttribute('aria-expanded', String(!isHidden));
+    if (toggleBtn && options && icon) {
+        toggleBtn.setAttribute('aria-label', 'Show or hide contact options');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        toggleBtn.addEventListener('click', () => {
+            const hidden = options.classList.toggle('hidden');
+            icon.classList.toggle('fa-chevron-up', hidden);
+            icon.classList.toggle('fa-chevron-down', !hidden);
+            toggleBtn.setAttribute('aria-expanded', String(!hidden));
         });
     }
 
-    /* --- 2. SIDE MENU --- */
-    const hamburgerMenu = document.getElementById('hamburger-menu');
+    /* 2. Side menu (mobile) */
+    const hamburger = document.getElementById('hamburger-menu');
     const sideMenu = document.getElementById('side-menu');
-    const closeMenu = document.getElementById('close-menu');
-    const menuOverlay = document.getElementById('menu-overlay');
+    const closeBtn = document.getElementById('close-menu');
+    const overlay = document.getElementById('menu-overlay');
 
-    function openSideMenu() {
-        if (sideMenu) sideMenu.classList.add('open');
-        if (menuOverlay) menuOverlay.classList.add('open');
-        if (hamburgerMenu) hamburgerMenu.setAttribute('aria-expanded', 'true');
+    function setMenu(open) {
+        sideMenu?.classList.toggle('open', open);
+        overlay?.classList.toggle('open', open);
+        hamburger?.setAttribute('aria-expanded', String(open));
     }
 
-    function closeSideMenu() {
-        if (sideMenu) sideMenu.classList.remove('open');
-        if (menuOverlay) menuOverlay.classList.remove('open');
-        if (hamburgerMenu) hamburgerMenu.setAttribute('aria-expanded', 'false');
-    }
-
-    if (hamburgerMenu) hamburgerMenu.addEventListener('click', openSideMenu);
-    if (closeMenu) closeMenu.addEventListener('click', closeSideMenu);
-    if (menuOverlay) menuOverlay.addEventListener('click', closeSideMenu);
-
-    const menuLinks = document.querySelectorAll('.side-menu-links a');
-    menuLinks.forEach(link => {
-        link.addEventListener('click', closeSideMenu);
+    [[hamburger, true], [closeBtn, false]].forEach(([el, open]) => {
+        if (!el) return;
+        el.setAttribute('role', 'button');
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+        el.addEventListener('click', () => setMenu(open));
+        el.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setMenu(open);
+            }
+        });
     });
 
-    /* --- 3. BOTTOM NAV ACTIVE STATE --- */
-    const bottomNavItems = document.querySelectorAll('.bottom-nav-item');
+    overlay?.addEventListener('click', () => setMenu(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    document.querySelectorAll('.side-menu-links a').forEach(a =>
+        a.addEventListener('click', () => setMenu(false)));
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', () => setMenu(false));
 
-    function setActiveBottomNav() {
-        const hash = window.location.hash;
-        const path = window.location.pathname.split('/').pop() || 'index.html';
-
-        bottomNavItems.forEach(item => {
-            const href = item.getAttribute('href') || '';
-            let isActive = false;
-
-            if (href.startsWith('#')) {
-                isActive = href === hash;
-            } else if (href.includes('#')) {
-                const [page, pageHash] = href.split('#');
-                isActive = page === path && ('#' + pageHash) === hash;
-            } else {
-                isActive = href === path;
-            }
-
-            item.classList.toggle('active', isActive);
+    /* 3. Desktop menu, copied from the side menu */
+    const navbar = document.querySelector('.navbar');
+    const links = document.querySelector('.side-menu-links');
+    if (navbar && links) {
+        const nav = document.createElement('nav');
+        nav.className = 'desktop-nav';
+        nav.appendChild(links.cloneNode(true));
+        nav.firstChild.className = '';
+        nav.querySelectorAll('a').forEach(a => a.classList.add('side-menu-link'));
+        navbar.appendChild(nav);
+        nav.querySelectorAll('a').forEach(a => {
+            a.style.display = 'flex';
+            a.style.alignItems = 'center';
+            a.style.textDecoration = 'none';
+            a.style.color = 'inherit';
+            a.style.fontWeight = '600';
         });
     }
 
-    setActiveBottomNav();
-    window.addEventListener('hashchange', setActiveBottomNav);
+    /* 4. Bottom nav active state */
+    const bottomItems = document.querySelectorAll('.bottom-nav-item');
 
-    /* --- 4. SERVICES ACCORDION --- */
-    const accordionItems = document.querySelectorAll('.accordion-item');
+    function setActive() {
+        const page = window.location.pathname.split('/').pop() || 'index.html';
+        const current = window.location.hash;
+        bottomItems.forEach(item => {
+            const [target, hash] = (item.getAttribute('href') || '').split('#');
+            const samePage = !target || target === page;
+            const active = samePage && (hash ? '#' + hash === current : !current);
+            item.classList.toggle('active', active);
+        });
+    }
 
-    function closeItem(item) {
-        item.classList.remove('open');
+    setActive();
+    window.addEventListener('hashchange', setActive);
+
+    /* 5. Services accordion */
+    const items = [...document.querySelectorAll('.accordion-item')];
+
+    function setItem(item, open) {
         const header = item.querySelector('.accordion-header');
         const body = item.querySelector('.accordion-body');
-        if (header) header.setAttribute('aria-expanded', 'false');
-        if (body) {
+        item.classList.toggle('open', open);
+        header?.setAttribute('aria-expanded', String(open));
+        if (!body) return;
+        body.inert = !open;
+        if (open) {
+            body.style.maxHeight = body.scrollHeight + 'px';
+        } else {
+            body.style.maxHeight = body.scrollHeight + 'px';
+            body.offsetHeight; // lets the closing animation run
             body.style.maxHeight = '0px';
         }
     }
 
-    function openItem(item) {
-        item.classList.add('open');
+    items.forEach((item, i) => {
         const header = item.querySelector('.accordion-header');
         const body = item.querySelector('.accordion-body');
-        if (header) header.setAttribute('aria-expanded', 'true');
-        if (body) {
-            body.style.maxHeight = body.scrollHeight + 'px';
-            body.addEventListener('transitionend', function handler(e) {
-                if (e.propertyName !== 'max-height') return;
-                if (item.classList.contains('open')) {
-                    body.style.maxHeight = 'none';
-                }
-                body.removeEventListener('transitionend', handler);
-            });
-        }
-    }
+        if (!header || !body) return;
+        body.inert = true;
 
-    accordionItems.forEach((item, index) => {
-        const header = item.querySelector('.accordion-header');
-        if (!header) return;
+        body.addEventListener('transitionend', e => {
+            if (e.target === body && item.classList.contains('open')) {
+                body.style.maxHeight = 'none';
+            }
+        });
 
         header.addEventListener('click', () => {
-            const isOpen = item.classList.contains('open');
-            accordionItems.forEach(other => {
-                if (other !== item && other.classList.contains('open')) {
-                    closeItem(other);
-                }
+            const open = !item.classList.contains('open');
+            items.forEach(other => {
+                if (other !== item && other.classList.contains('open')) setItem(other, false);
             });
-            if (isOpen) {
-                closeItem(item);
-            } else {
-                openItem(item);
-            }
+            setItem(item, open);
         });
 
-        header.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                const next = accordionItems[(index + 1) % accordionItems.length];
-                const nextHeader = next && next.querySelector('.accordion-header');
-                if (nextHeader) nextHeader.focus();
-            }
-            if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                const prev = accordionItems[(index - 1 + accordionItems.length) % accordionItems.length];
-                const prevHeader = prev && prev.querySelector('.accordion-header');
-                if (prevHeader) prevHeader.focus();
-            }
+        header.addEventListener('keydown', e => {
+            const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+            if (!step) return;
+            e.preventDefault();
+            items[(i + step + items.length) % items.length]
+                .querySelector('.accordion-header')?.focus();
         });
     });
 
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-            accordionItems.forEach(item => {
-                if (item.classList.contains('open')) {
-                    const body = item.querySelector('.accordion-body');
-                    if (body && body.style.maxHeight !== 'none') {
-                        body.style.maxHeight = body.scrollHeight + 'px';
-                    }
-                }
-            });
-        }, 150);
-    });
-
-    /* --- 5. DYNAMIC YEAR --- */
-    const yearEl = document.getElementById('year');
-    if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
-    }
-
+    /* 6. Year */
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
 });
